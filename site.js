@@ -29,7 +29,7 @@
     const target = document.getElementById(id) || $('#home');
     const page = target.closest('.page') || $('#home');
     pages.forEach(p => p.classList.toggle('on', p === page));
-    document.title = page.dataset.title ? page.dataset.title + ' | Harbor Chapter SAR' : 'Harbor Chapter SAR | Sons of the American Revolution, San Pedro';
+    document.title = page.dataset.title ? page.dataset.title + ' | Harbor Chapter SAR' : 'Harbor Chapter SAR and Color Guard | Sons of the American Revolution, Los Angeles';
     $$('nav a, .tabs a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $('nav').classList.remove('open');
     $('#menu').setAttribute('aria-expanded', 'false');

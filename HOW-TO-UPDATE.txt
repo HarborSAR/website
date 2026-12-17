@@ -20,3 +20,6 @@ Everyday changes (open index.html in any text editor and look for the capital-le
   IN MEMORIAM  Copy an <li> line in the list and keep it in order by last name.
   MEETING PLACE  Raffaello Ristorante appears on the home, Events and Contact pages. Change all of them if you move.
   PRESIDENTS  Copy an <li> line on the Chapter Presidents page. Newest goes first.
+  SEARCH TAGS  The title, description and keywords are at the top of index.html and color-guard.html.
+  COLOR GUARD PAGE  color-guard.html is a separate page so that search engines can list it.
+            Its email address and footer are its own, so change them there too.
