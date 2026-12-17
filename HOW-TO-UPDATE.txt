@@ -1,0 +1,22 @@
+HARBOR CHAPTER SAR WEBSITE
+
+Putting it online
+  Upload everything in this folder to the web root of sarharbor.org, keeping the
+  images and fonts folders as they are. index.html must sit at the top level.
+
+Everyday changes (open index.html in any text editor and look for the capital-letter headings)
+  OFFICERS  The 2026 officers are listed. After January 14, change the names and the line under the title. Photos go in images/.
+  NEWS      Copy an <article> block to the top of the list and edit it.
+            The newest three appear on the home page by themselves.
+  EVENTS    Copy an <li> block, keep the list in date order, and set data-end to the
+            last day (year-month-day). Past events hide themselves.
+  COLOR GUARD SCHEDULE  Below the calendar on the Events page. Works the same way.
+  PATRIOTS  Copy an <li> line in the Our Patriots list, keep it in order by last name,
+            and put the place of service in both spots.
+  CONTACT   To change the address, replace harborsar@outlook.com (it appears 5 times).
+  TAX ID    95-3801991 appears 4 times in index.html: top bar, front page, Donate page and footer.
+  WORKSHEET The family tree worksheet is in the files folder. To replace it, use the same file name.
+  PHOTOS    Put the picture in images/, then copy a <figure> line on the Photos page and edit it.
+  IN MEMORIAM  Copy an <li> line in the list and keep it in order by last name.
+  MEETING PLACE  Raffaello Ristorante appears on the home, Events and Contact pages. Change all of them if you move.
+  PRESIDENTS  Copy an <li> line on the Chapter Presidents page. Newest goes first.
