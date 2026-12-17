@@ -47,19 +47,33 @@
   document.addEventListener('click', e => $$('nav details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('nav details[open]').forEach(d => d.open = false); });
 
-  // Contact form: opens the visitor's own email with the message filled in.
-  const form = $('#contact-form'), says = $('#form-says'), fields = ['c-name', 'c-email', 'c-subject', 'c-message'];
-  const text = () => `${$('#c-message').value}\n\n${$('#c-name').value}\n${$('#c-email').value}`;
+  // Contact form: sends the message to the chapter's inbox through Web3Forms.
+  const form = $('#contact-form'), says = $('#form-says'), send = $('#c-send'), fields = ['c-name', 'c-email', 'c-subject', 'c-message'];
   try { JSON.parse(sessionStorage.getItem('contact') || '[]').forEach((v, i) => { if (v) $('#' + fields[i]).value = v; }); } catch {}
   form.addEventListener('input', () => { try { sessionStorage.setItem('contact', JSON.stringify(fields.map(f => $('#' + f).value))); } catch {} });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Harbor Chapter SAR: ' + $('#c-subject').value)}&body=${encodeURIComponent(text())}`;
-    says.textContent = `Your email program should open with this message ready to send. If it doesn't, use Copy message and email it to ${form.dataset.to}.`;
-  });
-  $('#c-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(text()); says.textContent = `Copied. Paste it into an email to ${form.dataset.to}.`; }
-    catch { says.textContent = `Please select and copy your message, then email it to ${form.dataset.to}.`; }
+    if (send.disabled) return;
+    const thanks = () => {
+      form.reset();
+      try { sessionStorage.removeItem('contact'); } catch {}
+      says.textContent = 'Thank you. Your message has been sent, and we will write back by email.';
+    };
+    if ($('#c-trap').checked) return thanks();
+    $('#c-line').value = `Website message: ${$('#c-subject').value}`;
+    send.disabled = true; send.textContent = 'Sending'; says.textContent = 'Sending your message.';
+    try {
+      const reply = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const answer = await reply.json().catch(() => ({}));
+      if (!reply.ok || answer.success === false) throw 0;
+      thanks();
+    } catch {
+      const link = document.createElement('a');
+      link.textContent = form.dataset.to;
+      link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent($('#c-line').value)}&body=${encodeURIComponent(`${$('#c-message').value}\n\n${$('#c-name').value}\n${$('#c-email').value}`)}`;
+      says.replaceChildren('Sorry, your message was not sent. What you wrote is still here. Please try again, or email us at ', link, '.');
+    }
+    send.disabled = false; send.textContent = 'Send message';
   });
   // Our Patriots: search by name and place.
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
