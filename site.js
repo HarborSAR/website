@@ -50,6 +50,11 @@
   // Contact form: sends the message to the chapter's inbox through Web3Forms.
   const form = $('#contact-form'), says = $('#form-says'), send = $('#c-send'), fields = ['c-name', 'c-email', 'c-subject', 'c-message'];
   try { JSON.parse(sessionStorage.getItem('contact') || '[]').forEach((v, i) => { if (v) $('#' + fields[i]).value = v; }); } catch {}
+  // A Color Guard request arrives with its subject chosen and a short outline to fill in.
+  const outline = 'Event:\nDate and time:\nPlace:\nPhone number:\n';
+  const askGuard = () => { $('#c-subject').value = 'Color Guard request'; if (!$('#c-message').value.trim()) $('#c-message').value = outline; };
+  if (new URLSearchParams(location.search).get('topic') === 'color-guard') askGuard();
+  $$('[data-topic="color-guard"]').forEach(a => a.addEventListener('click', askGuard));
   form.addEventListener('input', () => { try { sessionStorage.setItem('contact', JSON.stringify(fields.map(f => $('#' + f).value))); } catch {} });
   form.addEventListener('submit', async e => {
     e.preventDefault();
