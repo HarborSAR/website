@@ -20,6 +20,45 @@
     $('#foot-events').append(item);
   });
 
+  // Events page: show the date, title and place; the arrow opens the details.
+  upcoming.forEach((li, i) => {
+    const box = li.children[1], h3 = $('h3', box);
+    if (!h3) return;
+    const more = document.createElement('div');
+    more.className = 'ev-more';
+    more.id = 'ev-more-' + i;
+    [...box.children].forEach(el => { if (el !== h3 && !el.classList.contains('where')) more.append(el); });
+    if (!more.children.length) return;
+    h3.after(more);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ev-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', more.id);
+    btn.append(...h3.childNodes);
+    h3.append(btn);
+    li.classList.add('fold');
+    btn.addEventListener('click', () => {
+      const open = li.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // Show the next eight events, with a button for the rest of the year.
+  const SHOW = 8;
+  if (upcoming.length > SHOW) {
+    upcoming.slice(SHOW).forEach(li => { li.hidden = true; });
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'btn ev-all';
+    all.textContent = 'Show all ' + upcoming.length + ' events';
+    $('#event-list').after(all);
+    all.addEventListener('click', () => {
+      upcoming.forEach(li => { li.hidden = false; });
+      all.remove();
+    });
+  }
+
   // News: the home page shows the first three stories from the News page.
   $$('#news-list > article').slice(0, 3).forEach(a => $('#home-news').append(a.cloneNode(true)));
 

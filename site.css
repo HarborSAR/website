@@ -257,3 +257,16 @@ footer .end{border-top:1px solid #ffffff26;padding-block:20px;display:flex;flex-
 .pres b{display:block;font-size:18px;color:var(--navy)}.pres div span{display:block;font-size:15px;color:var(--soft)}
 .prose .pres + p{margin-top:20px}
 @media(max-width:560px){.prose .pres li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* Events page: folded items */
+#event-list li.fold{padding:16px 0}
+#event-list .ev-more{display:none}
+#event-list li.open .ev-more{display:block;margin-top:4px}
+.ev-toggle{all:unset;cursor:pointer;display:inline-flex;align-items:flex-start;gap:10px;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit}
+.ev-toggle::after{content:"";flex:none;width:9px;height:9px;margin-top:.3em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+li.open .ev-toggle::after{transform:rotate(-135deg);margin-top:.55em}
+.ev-toggle:hover{color:var(--red,#b22234)}
+.ev-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#event-list li.fold .day{transform:scale(.85);transform-origin:top left}
+.ev-all{margin-top:24px}
+#event-list li[hidden]{display:none}
